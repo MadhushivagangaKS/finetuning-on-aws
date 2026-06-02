@@ -24,6 +24,7 @@ if st.button("Generate Response"):
     with st.spinner("Calling LLM..."):
         try:
             payload = {"inputs": prompt}
+            headers = {"Content-Type": "application/json", "api-key": API_KEY} if API_KEY else {"Content-Type": "application/json"}
 
             # Add a timeout so the UI doesn’t hang forever
             response = requests.post(API_URL, json=payload, timeout=60)
@@ -76,6 +77,7 @@ if st.button("Generate Response"):
             # 6. Show nicely in the UI
             st.success("Response Received")
             st.subheader("LLM Answer")
+            print("Generated:", result)
             st.markdown(generated)
 
         except requests.Timeout:
